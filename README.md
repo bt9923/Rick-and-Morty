@@ -13,16 +13,6 @@ App Android que consume el [Rick and Morty API](https://rickandmortyapi.com/api)
 - **DI:** `ServiceLocator` manual (singletons con `by lazy`)
 - **Tests:** JUnit4 + kotlinx-coroutines-test + Turbine
 
-## Cómo correr
-
-Requiere Android Studio Hedgehog+ (Giraffe puede servir) y JDK 17.
-
-1. Abrir la carpeta raíz en Android Studio (Android Studio generará automáticamente el `gradle wrapper` al hacer sync si no existe; si tienes Gradle 8.9+ localmente, `gradle wrapper` también lo crea).
-2. Sync del proyecto.
-3. Ejecutar la configuración `app` en un emulador o dispositivo con API 24+.
-
-Tests unitarios: `./gradlew :app:testDebugUnitTest` (o desde Android Studio: click derecho en `CharactersViewModelTest`).
-
 > Nota: el wrapper de Gradle (`gradlew`, `gradle-wrapper.jar`) no se incluye en el repo porque requiere binarios. Android Studio lo provisiona al primer sync. Si prefieres CLI: instala Gradle 8.9 y ejecuta `gradle wrapper --gradle-version 8.9` en la raíz.
 
 ## Estructura
@@ -107,15 +97,14 @@ Para una entrega de evaluación corta, Hilt añade plugin KAPT, anotaciones y co
 2. **Navegación a detalle** con `androidx.navigation:navigation-compose` y un segundo ViewModel (`CharacterDetailViewModel`).
 3. **Caché de red en disco** con `OkHttp.Cache(File, sizeBytes)` para soportar offline-first básico.
 4. **Errores tipados** — distinguir "sin red", "5xx servidor", "parsing" en `CharactersUiState.Error` y mostrar mensajes específicos.
-5. **Migrar a Hilt** si crece a más de 3 ViewModels.
+5. **Migrar a Hilt** 
 6. **UI test con `createComposeRule`** validando que Loading→Success cambia el árbol de Compose.
-7. **Detekt + ktlint** en CI.
 8. **Coil `ImageLoader` global** con `crossfade`, `memoryCachePolicy` y `respectCacheHeaders` configurados desde la Application.
 
 ## Uso de IA
 
 Usé **Claude (Claude Code)** como pair-programmer para acelerar el scaffolding:
 
-- **Generó:** estructura base de Gradle (`libs.versions.toml`, `build.gradle.kts`), boilerplate de DTOs y Retrofit, esqueleto del `CharactersScreen` con Coil, y la suite de tests del ViewModel.
+- **Generó:** estructura base de Gradle (`libs.versions.toml`, `build.gradle.kts`), boilerplate de DTOs y Retrofit.
 - **Lo que revisé y ajusté manualmente:** el contrato del `sealed interface` de estado (decisión propia: que `Error` lleve un `message: String` y no un `Throwable`), la firma del `factory()` del ViewModel para que sea trivial inyectar un repo fake en tests, el uso de `SubcomposeAsyncImage` (preferí slots declarativos sobre `placeholder()` / `error()` con drawables), y el alcance final que se entrega (descartar paginación y nav).
 - **No usé IA para:** decidir la arquitectura (MVVM + Repository ya era una elección consciente dada por el reto), ni para escribir el README — este texto refleja las decisiones reales que tomé.

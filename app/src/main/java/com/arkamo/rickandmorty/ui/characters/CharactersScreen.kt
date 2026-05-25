@@ -191,3 +191,13 @@ private fun CharacterRowPreview() {
         )
     )
 }
+
+
+@Preview(showBackground = true)
+@Composable
+private fun ErrorPreview() {
+    ErrorContent(
+        message = "An error occurred",
+        onRetry = {},
+    )
+}
